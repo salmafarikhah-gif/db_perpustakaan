@@ -1,9 +1,6 @@
 <?php
-
 require_once "koneksi.php"; //untuk menghubungkan kedalam database karna kita menggunakan query select
-
 $id = $_GET["id"];
-
 //mengambil data anggota berdasarkan id
 $query = "SELECT * FROM anggota WHERE id = ?";
 $stmt = mysqli_prepare($koneksi, $query);
@@ -14,9 +11,7 @@ $result = mysqli_stmt_get_result($stmt);
 if (mysqli_num_rows($result) == 0) { //memeriksa apakah data ditemukan
     die("Data anggota tidak ditemukan.");
 }
-
 $data = mysqli_fetch_assoc($result);
-
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +23,6 @@ $data = mysqli_fetch_assoc($result);
 </head>
 <body>
     <h2>Edit Data Anggota</h2>
-
     <form action="proses_update.php" method="post">
     <input type="hidden" name="id"
         value="<?= $data['id']; ?>">
@@ -73,7 +67,6 @@ $data = mysqli_fetch_assoc($result);
     <button type="submit" name="update">
         Update Data
     </button>
-
     <a href= data.php>Kembali</a>
     </form>
 </body>
