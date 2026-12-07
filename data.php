@@ -1,6 +1,7 @@
 <?php
 // Koneksi ke database MySQL
 require_once "koneksi.php";
+require_once "auth.php"; // Pastikan pengguna sudah login
 
 $sql ="SELECT * FROM anggota order by id desc";
 
@@ -18,6 +19,13 @@ $jumlah = mysqli_num_Rows($hasil);
     <title>Document</title>
 </head>
 <body>
+    <h2>Daftar Anggota Perpustakaan</h2>
+    <a href="form_anggota.php">Tambah Anggota</a>
+
+    <form action="logout.php" method="post" style="display: inline;"
+    onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
     <table border= "1">
         <tr>
             <th>No</th><th>Nama Lengkap</th><th>Email</th><th>Nomor HP</th><th>Jenis Anggota</th><th>Alamat</th><th>Aksi</th>
